@@ -141,6 +141,7 @@ export function TrashPageClient({
       </div>
 
       <ConfirmDialog
+        // open={deleteTarget !== null}
         open={deleteTarget !== null}
         onClose={() => setDeleteTarget(null)}
         onConfirm={handleConfirmPermanentDelete}
