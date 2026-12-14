@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: rgba(15, 23, 42, 0.72);
+      --panel-border: rgba(148, 163, 184, 0.18);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-strong: #0ea5e9;
+      --accent: #a78bfa;
+      --success: #34d399;
+      --danger: #fb7185;
+      --shadow: 0 18px 60px rgba(2, 6, 23, 0.45);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(74, 222, 128, 0.28), transparent 20%),
+        radial-gradient(circle at 82% 14%, rgba(34, 197, 94, 0.22), transparent 18%),
+        radial-gradient(circle at 78% 82%, rgba(16, 185, 129, 0.18), transparent 22%),
+        radial-gradient(circle at 50% 50%, rgba(132, 204, 22, 0.08), transparent 42%),
+        linear-gradient(135deg, #03110a 0%, #071a12 32%, #0a2417 64%, #04110a 100%);
+      color: var(--text);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+      opacity: 0.4;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .app {
+      width: min(1100px, 100%);
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+
+    .hero, .panel {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(18px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 36px;
+      display: grid;
+      gap: 24px;
+      align-content: start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      width: fit-content;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 4vw, 4.8rem);
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 56ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .stat .label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    .stat .value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .stat .value strong {
+      color: var(--primary);
+    }
+
+    .panel {
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .panel h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .task-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text);
+      outline: none;
+      font: inherit;
+    }
+
+    input[type="text"]::placeholder {
+      color: #64748b;
+    }
+
+    input[type="text"]:focus {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.14);
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    .primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: white;
+    }
+
+    .secondary {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filters button[aria-pressed="true"] {
+      background: rgba(167, 139, 250, 0.2);
+      border-color: rgba(167, 139, 250, 0.4);
+      color: #ede9fe;
+    }
+
+    .task-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+      max-height: 420px;
+      overflow: auto;
+    }
+
+    .task {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 14px 14px 12px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .task.completed .task-title {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    .task input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .task-title {
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .task-meta {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .task button {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .danger {
+      background: rgba(251, 113, 133, 0.14);
+      color: #fecdd3;
+      border: 1px solid rgba(251, 113, 133, 0.22);
+    }
+
+    .empty {
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--muted);
+      border-radius: 16px;
+      border: 1px dashed rgba(148, 163, 184, 0.2);
+      background: rgba(15, 23, 42, 0.32);
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 16px;
+      }
+
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero, .panel {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app" aria-label="My App task manager">
+    <section class="hero">
+      <div class="eyebrow">✨ My App</div>
+      <div>
+        <h1>Organize your day with a sleek, focused task board.</h1>
+      </div>
+      <p class="subtitle">
+        Add tasks, filter what you see, and keep track of progress in a calm dashboard designed for quick planning.
+      </p>
+      <div class="stats" aria-label="Task statistics">
+        <div class="stat">
+          <span class="label">Total tasks</span>
+          <div class="value" id="totalTasks">0</div>
+        </div>
+        <div class="stat">
+          <span class="label">Completed</span>
+          <div class="value"><strong id="completedTasks">0</strong></div>
+        </div>
+        <div class="stat">
+          <span class="label">Remaining</span>
+          <div class="value" id="remainingTasks">0</div>
+        </div>
+      </div>
+      <p class="hint">Tip: press Enter to add a task quickly.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Task list</h2>
+      <form class="task-form" id="taskForm">
+        <div class="input-row">
+          <input id="taskInput" type="text" placeholder="What do you want to do today?" maxlength="80" aria-label="Task title" />
+          <button class="primary" type="submit">Add task</button>
+        </div>
+        <div class="filters" role="toolbar" aria-label="Task filters">
+          <button class="secondary" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="secondary" type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button class="secondary" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+          <button class="secondary" type="button" id="clearCompleted">Clear completed</button>
+        </div>
+      </form>
+      <ul class="task-list" id="taskList" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <script>
+    const taskForm = document.getElementById('taskForm');
+    const taskInput = document.getElementById('taskInput');
+    const taskList = document.getElementById('taskList');
+    const totalTasks = document.getElementById('totalTasks');
+    const completedTasks = document.getElementById('completedTasks');
+    const remainingTasks = document.getElementById('remainingTasks');
+    const filterButtons = [...document.querySelectorAll('[data-filter]')];
+    const clearCompletedBtn = document.getElementById('clearCompleted');
+
+    let tasks = [
+      { id: crypto.randomUUID(), title: 'Plan the week', completed: false },
+      { id: crypto.randomUUID(), title: 'Review priorities', completed: true },
+      { id: crypto.randomUUID(), title: 'Ship a polished app', completed: false },
+    ];
+    let activeFilter = 'all';
+
+    function updateStats() {
+      const completed = tasks.filter(task => task.completed).length;
+      totalTasks.textContent = tasks.length;
+      completedTasks.textContent = completed;
+      remainingTasks.textContent = tasks.length - completed;
+    }
+
+    function setFilter(filter) {
+      activeFilter = filter;
+      filterButtons.forEach(button => {
+        const pressed = button.dataset.filter === filter;
+        button.setAttribute('aria-pressed', String(pressed));
+      });
+      renderTasks();
+    }
+
+    function getVisibleTasks() {
+      return tasks.filter(task => {
+        if (activeFilter === 'active') return !task.completed;
+        if (activeFilter === 'completed') return task.completed;
+        return true;
+      });
+    }
+
+    function renderTasks() {
+      const visibleTasks = getVisibleTasks();
+      taskList.innerHTML = '';
+
+      if (visibleTasks.length === 0) {
+        const empty = document.createElement('li');
+        empty.className = 'empty';
+        empty.textContent = 'No tasks match this filter yet.';
+        taskList.appendChild(empty);
+        updateStats();
+        return;
+      }
+
+      for (const task of visibleTasks) {
+        const item = document.createElement('li');
+        item.className = `task ${task.completed ? 'completed' : ''}`;
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = task.completed;
+        checkbox.ariaLabel = `Mark ${task.title} as ${task.completed ? 'incomplete' : 'complete'}`;
+        checkbox.addEventListener('change', () => {
+          task.completed = checkbox.checked;
+          renderTasks();
+        });
+
+        const title = document.createElement('div');
+        title.className = 'task-title';
+        title.textContent = task.title;
+
+        const meta = document.createElement('div');
+        meta.className = 'task-meta';
+
+        const removeBtn = document.createElement('button');
+        removeBtn.className = 'danger';
+        removeBtn.type = 'button';
+        removeBtn.textContent = 'Delete';
+        removeBtn.addEventListener('click', () => {
+          tasks = tasks.filter(t => t.id !== task.id);
+          renderTasks();
+        });
+
+        meta.appendChild(removeBtn);
+        item.append(checkbox, title, meta);
+        taskList.appendChild(item);
+      }
+
+      updateStats();
+    }
+
+    taskForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const title = taskInput.value.trim();
+      if (!title) return;
+
+      tasks.unshift({ id: crypto.randomUUID(), title, completed: false });
+      taskInput.value = '';
+      taskInput.focus();
+      renderTasks();
+    });
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => setFilter(button.dataset.filter));
+    });
+
+    clearCompletedBtn.addEventListener('click', () => {
+      tasks = tasks.filter(task => !task.completed);
+      renderTasks();
+    });
+
+    renderTasks();
+  </script>
+</body>
+</html>

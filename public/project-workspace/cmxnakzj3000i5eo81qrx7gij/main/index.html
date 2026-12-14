@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hamoud Boualem — الجزائرية الأصيلة</title>
+    <meta
+      name="description"
+      content="Landing page for Hamoud Boualem, the iconic Algerian beverage, with Arabic and French language support and light/dark mode."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Hamoud Boualem home">
+          <span class="brand-mark">HB</span>
+          <span class="brand-text">
+            <strong>Hamoud Boualem</strong>
+            <small data-i18n="brandTag">Beverage since 1878</small>
+          </span>
+        </a>
+
+        <div class="controls">
+          <div class="language-switcher" role="tablist" aria-label="Language switcher">
+            <button class="lang-btn active" type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false">FR</button>
+            <button class="lang-btn" type="button" data-lang="ar" aria-pressed="false">عربي</button>
+          </div>
+          <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+            <span class="theme-icon" aria-hidden="true">☾</span>
+            <span class="theme-label" data-i18n="themeLabel">Dark</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" id="home">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="heroEyebrow">Algeria’s iconic soft drink</p>
+            <h1 data-i18n="heroTitle">A refreshing taste of Algerian heritage</h1>
+            <p class="hero-text" data-i18n="heroText">
+              Discover the timeless flavor of Hamoud Boualem — a beloved beverage born in Algeria and cherished across generations.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-btn" href="#story" data-i18n="discoverBtn">Discover the story</a>
+              <a class="secondary-btn" href="#products" data-i18n="productsBtn">Explore flavors</a>
+            </div>
+            <div class="hero-stats" aria-label="Key highlights">
+              <div class="stat-card">
+                <strong>1878</strong>
+                <span data-i18n="stat1">Founded in Algeria</span>
+              </div>
+              <div class="stat-card">
+                <strong>100%</strong>
+                <span data-i18n="stat2">Local heritage</span>
+              </div>
+              <div class="stat-card">
+                <strong>3</strong>
+                <span data-i18n="stat3">Languages supported</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="bottle-card">
+              <div class="bottle-glow"></div>
+              <div class="bottle">
+                <div class="bottle-cap"></div>
+                <div class="bottle-label">
+                  <span>Hamoud</span>
+                  <strong>Boualem</strong>
+                  <small>Original Lemon-Lime</small>
+                </div>
+              </div>
+            </div>
+            <div class="floating-note note-top" data-i18n="noteFresh">Fresh, sparkling, authentic</div>
+            <div class="floating-note note-bottom" data-i18n="noteTaste">The taste of Algerian gatherings</div>
+          </div>
+        </section>
+
+        <section class="content-grid" id="story">
+          <article class="info-card accent-card">
+            <p class="section-tag" data-i18n="storyTag">Our story</p>
+            <h2 data-i18n="storyTitle">A heritage brand that brings people together</h2>
+            <p data-i18n="storyText">
+              Hamoud Boualem has become more than a drink — it is a symbol of Algerian hospitality, celebration, and nostalgia.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <p class="section-tag" data-i18n="whyTag">Why people love it</p>
+            <ul class="feature-list">
+              <li data-i18n="feature1">Classic citrus flavor with a crisp finish</li>
+              <li data-i18n="feature2">A familiar bottle seen at family tables and special occasions</li>
+              <li data-i18n="feature3">A proud part of Algerian culture and identity</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="products" id="products">
+          <div class="section-heading">
+            <p class="section-tag" data-i18n="productsTag">Product highlights</p>
+            <h2 data-i18n="productsTitle">Classic refreshment for every moment</h2>
+          </div>
+          <div class="product-grid">
+            <article class="product-card">
+              <h3 data-i18n="product1Title">Original</h3>
+              <p data-i18n="product1Text">The legendary lemon-lime taste loved for generations.</p>
+            </article>
+            <article class="product-card">
+              <h3 data-i18n="product2Title">Perfect pairing</h3>
+              <p data-i18n="product2Text">A refreshing companion for family meals, holidays, and sunny afternoons.</p>
+            </article>
+            <article class="product-card">
+              <h3 data-i18n="product3Title">Shared pride</h3>
+              <p data-i18n="product3Text">A beverage that celebrates Algerian craftsmanship and tradition.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="cta-banner">
+          <div>
+            <p class="section-tag" data-i18n="ctaTag">Experience the difference</p>
+            <h2 data-i18n="ctaTitle">Switch language, switch mood, keep the taste authentic.</h2>
+          </div>
+          <a class="primary-btn" href="#home" data-i18n="backTopBtn">Back to top</a>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

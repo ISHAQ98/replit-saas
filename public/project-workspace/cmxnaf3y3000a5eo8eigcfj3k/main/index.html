@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عطر جزائري | صفحة هبوط</title>
+  <style>
+    :root {
+      --bg: #0f0b14;
+      --panel: rgba(22, 16, 31, 0.72);
+      --panel-strong: #18111f;
+      --text: #f6efe9;
+      --muted: #c8b9c8;
+      --gold: #d8b36a;
+      --gold-soft: rgba(216, 179, 106, 0.18);
+      --accent: #a46cff;
+      --accent-2: #ff8fb7;
+      --line: rgba(255, 255, 255, 0.09);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Tahoma", "Arial", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(164, 108, 255, 0.26), transparent 28%),
+        radial-gradient(circle at 20% 20%, rgba(216, 179, 106, 0.18), transparent 24%),
+        linear-gradient(180deg, #120d18 0%, #09070c 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(12, 8, 16, 0.66);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), #ffe8be 45%, #8e5cff 100%);
+      box-shadow: 0 0 0 6px rgba(216, 179, 106, 0.12);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 3px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.25s ease;
+    }
+
+    .nav a:hover { color: var(--text); }
+
+    .hero {
+      padding: 64px 0 36px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy, .hero-card, .feature, .quote, .cta {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .hero-copy {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #ffe6b6;
+      border: 1px solid rgba(216, 179, 106, 0.25);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 6vw, 4.8rem);
+      line-height: 1.05;
+      letter-spacing: -0.6px;
+    }
+
+    .hero-copy p {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 1.05rem;
+      max-width: 58ch;
+      margin: 18px 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--gold), #f5d494);
+      color: #24170d;
+    }
+    .btn.secondary {
+      background: rgba(255,255,255,0.03);
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .stat span { color: var(--muted); font-size: 0.92rem; }
+
+    .hero-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+      min-height: 100%;
+    }
+
+    .bottle {
+      aspect-ratio: 1 / 1.08;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(255,255,255,0.45), transparent 18%),
+        linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03)),
+        linear-gradient(135deg, rgba(216,179,106,0.9), rgba(140, 89, 255, 0.85));
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bottle::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .bottle::after {
+      content: "";
+      position: absolute;
+      width: 42%;
+      height: 14%;
+      top: -6%;
+      border-radius: 20px 20px 12px 12px;
+      background: linear-gradient(180deg, #2c1f34, #100b15);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    .bottle-label {
+      width: 58%;
+      height: 36%;
+      border-radius: 22px;
+      background: rgba(15, 10, 21, 0.46);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 16px;
+      margin-top: 10%;
+    }
+
+    .bottle-label strong { font-size: 1.7rem; }
+    .bottle-label span { color: #f3dfb8; font-size: 0.95rem; margin-top: 6px; display: block; }
+
+    .floating-note {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .floating-note .badge {
+      color: #24170d;
+      background: linear-gradient(135deg, #ffe2ad, #d8b36a);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    section {
+      padding: 22px 0 64px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+    }
+    .section-title p { margin: 0; color: var(--muted); max-width: 60ch; line-height: 1.8; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature {
+      padding: 22px;
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(216,179,106,0.18), rgba(164,108,255,0.18));
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 16px;
+      font-size: 1.4rem;
+    }
+
+    .feature h3 { margin: 0 0 10px; font-size: 1.18rem; }
+    .feature p { margin: 0; color: var(--muted); line-height: 1.85; }
+
+    .story {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .quote, .cta {
+      padding: 26px;
+    }
+
+    .quote p, .cta p { color: var(--muted); line-height: 1.9; }
+
+    .quote blockquote {
+      margin: 0 0 16px;
+      font-size: 1.2rem;
+      line-height: 1.9;
+      color: #fff;
+    }
+
+    .quote footer { color: #f2d8a6; font-weight: 700; }
+
+    .cta {
+      background: linear-gradient(135deg, rgba(216,179,106,0.12), rgba(164,108,255,0.12));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -30% auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(216,179,106,0.35), transparent 65%);
+      filter: blur(2px);
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer {
+      padding: 24px 0 36px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .features, .story { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .topbar-inner { flex-direction: column; align-items: start; }
+      .nav { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" aria-label="اسم العلامة التجارية">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          عطر الجزائر
+          <small>رائحة تروي الهوية وتُشبه الذكرى</small>
+        </div>
+      </div>
+      <nav class="nav" aria-label="التنقل">
+        <a href="#features">المميزات</a>
+        <a href="#story">القصة</a>
+        <a href="#contact">الطلب</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">✨ عطر جزائري بلمسة عصرية وفخامة شرقية</div>
+          <h1>أتركي أثرك<br>بعطرٍ يصنع الحضور</h1>
+          <p>
+            اكتشفي عطرًا جزائريًا صُمّم ليجمع بين عبق الشرق وأناقة الحاضر.
+            نفحات دافئة، ثبات واضح، وتصميم يليق بمن يحب التفاصيل الراقية.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#contact">اطلبي الآن</a>
+            <a class="btn secondary" href="#features">اكتشفي المميزات</a>
+          </div>
+          <div class="stats" aria-label="إحصائيات مختصرة">
+            <div class="stat">
+              <strong>12 ساعة</strong>
+              <span>ثبات يدوم خلال اليوم</span>
+            </div>
+            <div class="stat">
+              <strong>3 طبقات</strong>
+              <span>افتتاحية، قلب، وقاعدة غنية</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>روح جزائرية في الزجاجة</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="عرض المنتج">
+          <div class="bottle">
+            <div class="bottle-label">
+              <strong>ضياء</strong>
+              <span>نَفَسٌ عطري فخم</span>
+            </div>
+          </div>
+          <div class="floating-note">
+            <div>
+              <strong>عرض الإطلاق</strong>
+              <div style="color: var(--muted); margin-top: 4px;">توصيل داخل الجزائر + تغليف هدية</div>
+            </div>
+            <div class="badge">حصري</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>لماذا هذا العطر مختلف؟</h2>
+          <p>صممنا الصفحة بروح فاخرة ومريحة، بينما تعكس المكونات تجربة حسّية مرتبطة بالأرض، والذاكرة، والأناقة.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="icon">🌿</div>
+            <h3>هوية محلية واضحة</h3>
+            <p>تفاصيل مستوحاة من الزهور والنباتات والدفء المغاربي، لتكون الرائحة قريبة من الروح الجزائرية.</p>
+          </article>
+          <article class="feature">
+            <div class="icon">💎</div>
+            <h3>تصميم فاخر</h3>
+            <p>لغة بصرية تعتمد على الذهب، البنفسجي الداكن، والعمق الزجاجي لخلق إحساس بمنتج premium.</p>
+          </article>
+          <article class="feature">
+            <div class="icon">🌙</div>
+            <h3>ثبات وأناقة</h3>
+            <p>نفحات متوازنة تمنح حضورًا ناعمًا لكن لا يُنسى، مناسبًا للاستخدام اليومي والمناسبات الخاصة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="container story">
+        <div class="quote">
+          <blockquote>
+            "عندما يمرّ العطر، لا يترك أثرًا فقط... بل يترك حكاية."
+          </blockquote>
+          <p>
+            هذا المنتج صُمم كهدية أنيقة تمثل ذوقًا جزائريًا معاصرًا: بسيط في المظهر، غني في التجربة، ومعبّر في التفاصيل.
+          </p>
+          <footer>— قصة تحملها كل قطرة</footer>
+        </div>
+
+        <div class="cta" id="contact">
+          <div class="eyebrow" style="margin-bottom: 14px;">🎁 اطلب الآن</div>
+          <h2 style="margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2.2rem);">جاهز لتجربة عطر يعبّر عنك؟</h2>
+          <p>
+            اطلبه الآن واجعل حضورك مختلفًا. مناسب للهدايا، للمناسبات، ولمن يحب التميّز مع لمسة عربية أنيقة.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="mailto:order@algerian-perfume.dz">تواصل عبر البريد</a>
+            <a class="btn secondary" href="tel:+213000000000">اتصال مباشر</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 عطر الجزائر — صفحة هبوط بتصميم عربي فاخر
+  </footer>
+</body>
+</html>
